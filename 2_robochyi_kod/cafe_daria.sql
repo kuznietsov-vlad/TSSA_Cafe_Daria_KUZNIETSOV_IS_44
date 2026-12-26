@@ -1,0 +1,53 @@
+CREATE TABLE Guest (
+    GuestId  INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name     VARCHAR(100) NOT NULL,
+    Phone    VARCHAR(20)  NOT NULL,
+    Email    VARCHAR(100)
+);
+
+CREATE TABLE DiningTable (
+    TableId  INTEGER PRIMARY KEY AUTOINCREMENT,
+    Number   INTEGER NOT NULL UNIQUE,
+    Seats    INTEGER NOT NULL CHECK (Seats > 0)
+);
+
+CREATE TABLE Admin (
+    AdminId      INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name         VARCHAR(100) NOT NULL,
+    Login        VARCHAR(50)  NOT NULL UNIQUE,
+    PasswordHash VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE MenuItem (
+    ItemId      INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name        VARCHAR(100) NOT NULL,
+    Category    VARCHAR(50)  NOT NULL,
+    Price       DECIMAL(8, 2) NOT NULL CHECK (Price >= 0),
+    IsAvailable BOOLEAN NOT NULL DEFAULT 1
+);
+
+CREATE TABLE Booking (
+    BookingId   INTEGER PRIMARY KEY AUTOINCREMENT,
+    GuestId     INTEGER NOT NULL REFERENCES Guest (GuestId),
+    TableId     INTEGER NOT NULL REFERENCES DiningTable (TableId),
+    AdminId     INTEGER REFERENCES Admin (AdminId),
+    DateTime    DATETIME NOT NULL,
+    GuestsCount INTEGER NOT NULL CHECK (GuestsCount > 0),
+    Comment     VARCHAR(500),
+    Status      VARCHAR(20) NOT NULL DEFAULT 'new'
+);
+
+CREATE TABLE BookingItem (
+    BookingId INTEGER NOT NULL REFERENCES Booking (BookingId),
+    ItemId    INTEGER NOT NULL REFERENCES MenuItem (ItemId),
+    Quantity  INTEGER NOT NULL DEFAULT 1 CHECK (Quantity > 0),
+    PRIMARY KEY (BookingId, ItemId)
+);
+
+CREATE TABLE Review (
+    ReviewId  INTEGER PRIMARY KEY AUTOINCREMENT,
+    GuestId   INTEGER NOT NULL REFERENCES Guest (GuestId),
+    Rating    INTEGER NOT NULL CHECK (Rating BETWEEN 1 AND 5),
+    Text      VARCHAR(1000),
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
