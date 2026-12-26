@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Daria, лабораторні з ТССА</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Café Daria</h1>
+  <p>Лабораторні №1–8 з теорії систем та системного аналізу. Кузнєцов Владислав, ІС-44</p>
+  <a href="https://github.com/kuznietsov-vlad/TSSA_Cafe_Daria_KUZNIETSOV_IS_44">Код на GitHub</a>
+</header>
+
+<nav id="nav" aria-label="Лабораторні"></nav>
+
+<main>
+  <h2 id="title"></h2>
+  <p id="about"></p>
+  <a id="imgLink" target="_blank"><img id="img" alt=""></a>
+
+  <div id="files"></div>
+  <div class="columns">
+    <section>
+      <h3>Заготовка з Umbrello</h3>
+      <div class="code"><pre id="stub" tabindex="0"></pre></div>
+    </section>
+    <section>
+      <h3>Робочий код <small>можна змінювати прямо тут</small></h3>
+      <div class="code edit"><pre id="view" aria-hidden="true"></pre><textarea id="code" spellcheck="false" wrap="off" autocapitalize="off" aria-label="Робочий код"></textarea></div>
+    </section>
+  </div>
+
+  <div class="buttons">
+    <button id="test" class="main">Запустити тест</button>
+    <button id="all">Усі тести</button>
+    <button id="mainpy">Запустити main.py</button>
+    <button id="reset" hidden>Повернути код як був</button>
+  </div>
+  <p id="testInfo"></p>
+  <pre id="out" aria-live="polite">Тут буде результат. Перший запуск довший, бо завантажується Python.</pre>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

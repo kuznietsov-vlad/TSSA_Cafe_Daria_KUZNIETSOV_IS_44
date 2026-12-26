@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; color: #24201c; background: #faf8f4; }
+header, nav, main { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { margin: 0; font-size: 34px; color: #1f5a44; }
+header p { margin: 4px 0; }
+a { color: #1f5a44; }
+nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; background: #faf8f4; }
+button { font: inherit; padding: 8px 16px; border: 1px solid #b9b0a3; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+button:hover { border-color: #1f5a44; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #e0a030; outline-offset: 1px; }
+button.main, nav button.on, #files button.on { background: #1f5a44; border-color: #1f5a44; color: #fff; }
+button:disabled { opacity: .55; cursor: wait; }
+h2 { margin: 16px 0 4px; font-size: 26px; }
+h3 { margin: 0 0 8px; font-size: 18px; }
+h3 small { font-weight: normal; font-size: 15px; color: #6a6157; }
+#about { margin: 0 0 14px; max-width: 75ch; }
+#img { display: block; max-width: 100%; max-height: 520px; margin: 0 auto; }
+#imgLink { display: block; padding: 16px; background: #fff; border: 1px solid #ddd6ca; border-radius: 8px; }
+#files { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 12px; }
+#files button { padding: 4px 12px; font: 15px Consolas, monospace; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.columns section { min-width: 0; }
+.code { height: 460px; overflow: auto; background: #1e1e1e; border-radius: 8px; }
+.code pre, .code textarea { margin: 0; padding: 14px; font: 15px/1.5 Consolas, "DejaVu Sans Mono", monospace; tab-size: 4; white-space: pre; color: #d4d4d4; }
+/* поле для змін лежить поверх кольорового коду */
+.edit { display: grid; }
+.edit pre, .edit textarea { grid-area: 1 / 1; min-width: 100%; min-height: 100%; }
+.edit textarea { width: 100%; height: 100%; border: 0; resize: none; overflow: hidden; background: none; color: transparent; caret-color: #fff; }
+.edit textarea:focus-visible { outline-offset: -3px; }
+.k { color: #6cb6f5; } .s { color: #d69d85; } .c { color: #7fb069; } .n { color: #b5cea8; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
+#testInfo { margin: 0 0 10px; }
+#out { min-height: 120px; max-height: 520px; overflow: auto; margin: 0 0 40px; padding: 16px; background: #14211c; color: #e6efe9; border-left: 6px solid #7a8a82; border-radius: 8px; font: 15px/1.5 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+#out.ok { border-color: #4caf7a; }
+#out.bad { border-color: #e2604f; }
+@media (max-width: 800px) {
+  .columns { grid-template-columns: 1fr; }
+  .code { height: 340px; }
+  nav { position: static; }
+}
