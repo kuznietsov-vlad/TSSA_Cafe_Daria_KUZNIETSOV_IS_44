@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 FORMAT = "%Y-%m-%d %H:%M"
 # столик бронюється на дві години
-DURATION = timedelta(hours=1)
+DURATION = timedelta(hours=2)
 
 
 class Table:
